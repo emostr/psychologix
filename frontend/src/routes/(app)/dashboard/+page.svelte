@@ -9,7 +9,7 @@
 		tests: number;
 		assignments: number;
 		submissions: number;
-		average_score: number | null;
+		total_students: number;
 	};
 
 	let data = $state<Overview | null>(null);
@@ -44,10 +44,8 @@
 	</div>
 
 	<div class="card mt-6">
-		<p class="text-sm text-text-muted">Средний балл по школе</p>
-		<p class="mt-2 text-2xl font-bold">
-			{data.average_score !== null ? data.average_score.toFixed(1) : '—'}
-		</p>
+		<p class="text-sm text-text-muted">Учеников в школе</p>
+		<p class="mt-2 text-2xl font-bold">{data.total_students}</p>
 	</div>
 {:else}
 	<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

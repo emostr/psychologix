@@ -1,6 +1,26 @@
 from .models import QuestionType
 
 
+def question_max_score(question) -> int:
+    options = question.options if isinstance(question.options, dict) else {}
+    if question.type == QuestionType.SINGLE_CHOICE:
+        scores = [int(c.get("score", 0)) for c in options.get("choices") or []]
+        return max(scores) if scores else 0
+    if question.type == QuestionType.MULTIPLE_CHOICE:
+        return sum(
+            int(c.get("score", 0))
+            for c in options.get("choices") or []
+            if int(c.get("score", 0)) > 0
+        )
+    if question.type == QuestionType.SCALE:
+        return int(options.get("max", 0) or 0)
+    return 0
+
+
+def test_max_score(questions) -> int:
+    return sum(question_max_score(q) for q in questions)
+
+
 def _choice(options, index):
     choices = options.get("choices") if isinstance(options, dict) else None
     if not choices or index is None or index < 0 or index >= len(choices):

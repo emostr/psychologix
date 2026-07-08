@@ -4,7 +4,12 @@
 
 	Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip);
 
-	let { labels, values, label = '' }: { labels: string[]; values: number[]; label?: string } = $props();
+	let {
+		labels,
+		values,
+		label = '',
+		max = undefined
+	}: { labels: string[]; values: number[]; label?: string; max?: number } = $props();
 
 	let canvas: HTMLCanvasElement;
 	let chart: Chart | null = null;
@@ -30,7 +35,7 @@
 				plugins: { legend: { display: false } },
 				scales: {
 					x: { ticks: { color: muted() }, grid: { display: false } },
-					y: { ticks: { color: muted() }, grid: { color: 'rgba(128,128,128,0.15)' }, beginAtZero: true }
+					y: { ticks: { color: muted() }, grid: { color: 'rgba(128,128,128,0.15)' }, beginAtZero: true, max }
 				}
 			}
 		});

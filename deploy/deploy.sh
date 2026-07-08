@@ -49,15 +49,25 @@ apt-get install -y \
 	build-essential pkg-config default-libmysqlclient-dev \
 	mariadb-server \
 	nginx \
-	curl ca-certificates rsync openssl git
+	curl ca-certificates gnupg rsync openssl git
 ok "apt pkgs ready"
 
-NODE_MAJOR="$(command -v node >/dev/null 2>&1 && node -p 'process.versions.node.split(".")[0]' || echo 0)"
-if [ "${NODE_MAJOR:-0}" -lt 20 ]; then
+# Ставим Node через NodeSource, если нет node ≥20 ЛИБО нет npm
+# (в Debian nodejs и npm — разные пакеты; NodeSource ставит npm вместе с nodejs).
+need_node=0
+if ! command -v node >/dev/null 2>&1; then
+	need_node=1
+elif [ "$(node -p 'process.versions.node.split(".")[0]')" -lt 20 ]; then
+	need_node=1
+elif ! command -v npm >/dev/null 2>&1; then
+	need_node=1
+fi
+if [ "$need_node" -eq 1 ]; then
 	say "node inst"
 	curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
 	apt-get install -y nodejs
 fi
+command -v npm >/dev/null 2>&1 || die "npm не установился — проверь Node вручную"
 ok "node $(node -v), npm $(npm -v)"
 
 if [ "$(readlink -f "$REPO_ROOT")" != "$(readlink -f "$APP_DIR")" ]; then

@@ -1,8 +1,13 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import QRCode from 'qrcode';
 	import { api, ApiError } from '$lib/api';
-	import { refreshStatus } from '$lib/auth.svelte';
+	import { auth, refreshStatus } from '$lib/auth.svelte';
+
+	onMount(() => {
+		if (auth.initialized) goto('/login');
+	});
 
 	let step = $state(1);
 	let loginName = $state('Наземнова');

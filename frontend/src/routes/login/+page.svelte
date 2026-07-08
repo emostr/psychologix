@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { login } from '$lib/auth.svelte';
+	import { auth, login } from '$lib/auth.svelte';
 	import { ApiError } from '$lib/api';
 
 	let loginName = $state('Наземнова');
@@ -50,8 +50,10 @@
 			<button class="btn btn-accent w-full" disabled={busy}>{busy ? 'Вход…' : 'Войти'}</button>
 		</form>
 
-		<div class="mt-4 text-center text-sm">
-			<a class="text-text-muted hover:text-accent" href="/first-login">Первый вход</a>
-		</div>
+		{#if !auth.initialized}
+			<div class="mt-4 text-center text-sm">
+				<a class="text-text-muted hover:text-accent" href="/first-login">Первый вход</a>
+			</div>
+		{/if}
 	</div>
 </div>
